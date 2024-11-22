@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect, use } from 'react'
 import { Input } from "@/components/ui/input"
 
 type FootballClub = {
@@ -10,6 +10,8 @@ type FootballClub = {
   level: number
 }
 
+
+
 const getRowClassName = (index: number, name: string) => {
   if (name.includes('promoted')) return 'bg-green-800'
   if (name.includes('transferred')) return 'bg-purple-800'
@@ -17,8 +19,23 @@ const getRowClassName = (index: number, name: string) => {
   return index % 2 === 0 ? 'bg-purple-900' : 'bg-purple-800'
 }
 
-export function FootballClubTable({ clubs }: { clubs: FootballClub[] }) {
+export function FootballClubTable() {
   const [filter, setFilter] = useState('')
+  const [clubs, setClubs] = useState<Array<FootballClub>>([])
+
+  // gets 
+  useEffect(() => {
+    const getFootballClubs = async () => {
+      const res = await fetch('https://football-clubs-api.vercel.app/')
+      if (!res.ok) {
+        throw new Error('Failed to fetch data')
+      }
+      return res.json()
+    }
+
+    getFootballClubs().then(fetchedClubs => setClubs(fetchedClubs)).catch(error => console.error(error))
+  }, [])
+
 
   const filteredClubs = useMemo(() => {
     return clubs.filter(club =>
