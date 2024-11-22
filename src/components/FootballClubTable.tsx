@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useMemo, useEffect, use } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import { Input } from "@/components/ui/input"
 
 type FootballClub = {
